@@ -119,3 +119,8 @@ php artisan make:model Libro -mcr
 En migracion , create_autors_table.php , se he hecho este codigo en Schema : 
 
 ![alt text](image-7.png)
+
+En create_libros_table.php : 
+
+![alt text](image-8.png)
+
