@@ -124,3 +124,6 @@ En create_libros_table.php :
 
 ![alt text](image-8.png)
 
+En app/Models/Autor.php , se ha añadido el atributo Fillable con un oublic function libros : 
+
+![alt text](image-9.png)
