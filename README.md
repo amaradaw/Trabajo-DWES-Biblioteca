@@ -131,3 +131,33 @@ En app/Models/Autor.php , se ha añadido el atributo Fillable con un oublic func
 En app/Models/Libro.php : 
 
 ![alt text](image-10.png)
+
+Luego se ejecuta migraciones y seeders : 
+
+php artisan migrate --seed
+
+Me ha salido un error debido a una tabla no importante en DatabaseSeeder.php así que la quité : 
+
+![alt text](image-11.png)
+
+Luego se ha ejecutado : 
+
+php artisan db:seed
+
+![alt text](image-12.png)
+
+Ahora se crea y se registra AdminMiddleware con el comando : 
+
+php artisan make:middleware AdminMiddleware
+
+![alt text](image-13.png)
+
+Ahora en app/Http/Middleware/AdminMiddleware.php : 
+
+![alt text](image-14.png)
+
+Luego en bootstrap/app.php , se ha añadido el use de App\Http\Middleware\AdminMiddleware; y se registra el alias dentro de withMiddleware : 
+
+![alt text](image-15.png)
+
+![alt text](image-16.png)
