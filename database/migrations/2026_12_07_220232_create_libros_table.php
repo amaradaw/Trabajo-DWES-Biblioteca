@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('libros', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('autor_id')->constrained('autors')->onDelete('restrict');
+            $table->string('titulo', 200);
+            $table->string('isbn', 13)->unique();
+            $table->unsignedSmallInteger('anio_publicacion');
+            $table->unsignedSmallInteger('paginas')->nullable();
+            $table->text('sinopsis')->nullable();
             $table->timestamps();
         });
     }
