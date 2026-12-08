@@ -196,6 +196,26 @@ Luego en resources/views se ha creado el archivo index.blade.php que tiene dentr
 
 ![alt text](image-21.png)
 
+Dentro del Views , se ha creado una nueva carpeta que es la de admin , y dentro, se ha creado un archivo index.blade.php , que ha tenido este contenido 
+
+![alt text](image-22.png)
+
+Y otra vez en Views se ha creado otra carpeta de autor , que tiene el archivo index.blade.php : 
+
+![alt text](image-23.png)
+
+Y dentro de la misma carpeta , otro archivo create.blade.php, que ha tenido su contenido
+
+En Views , otra vez , se ha creado la carpeta de libro , que tiene un archivo de index.blade.php : 
+
+![alt text](image-24.png)
+
+Y tambien otro archivo , create.blade.php
+
+
+
+
+
 
 
 
