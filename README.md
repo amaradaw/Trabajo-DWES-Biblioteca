@@ -161,3 +161,41 @@ Luego en bootstrap/app.php , se ha añadido el use de App\Http\Middleware\AdminM
 ![alt text](image-15.png)
 
 ![alt text](image-16.png)
+
+Ahora se crean los controladores que faltan :
+
+php artisan make:controller MainController
+
+php artisan make:controller AdminController
+
+En app/Http/Controllers/MainController.php , se añade : 
+
+![alt text](image-17.png)
+
+En app/Http/Controllers/AdminController.php , se añade : 
+
+![alt text](image-18.png)
+
+En app/Http/Controllers/AutorController.php , se ha añadido las tablas de index() ,  create() , store() con el Rule 
+
+Y en app/Http/Controllers/LibroController.php se ha hecho lo mismo
+
+Ahora se añaden las rutas en routes/web.php 
+
+![alt text](image-19.png)
+
+# Punto 5 , Vistas
+
+Ahora en Views , he creado una carpeta de Partials que dentro tiene un archivo de alerts.blade.php , que tiene dentro las alertas : 
+
+![alt text](image-20.png)
+
+En resources/views/layouts/app.blade.php , se ha actualizado el archivo para que tenga el menú exacto del enunciado y el @include('partials.alerts')
+
+Luego en resources/views se ha creado el archivo index.blade.php que tiene dentro 
+
+![alt text](image-21.png)
+
+
+
+
