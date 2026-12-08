@@ -26,15 +26,15 @@ En el archivo .env se configuró el idioma en español
 (APP_LOCALE=es y APP_FALLBACK_LOCALE=es), 
 la conexión a MySQL y las variables ADMIN_NAME, ADMIN_EMAIL y ADMIN_PASSWORD para el seeder.
 
-![alt text](image-33.png)
+![alt text](images/image-33.png)
 
-![alt text](image-34.png)
+![alt text](images/image-34.png)
 
-![alt text](image-35.png)
+![alt text](images/image-35.png)
 
 Se comprobó la conexión a MySQL con php artisan db:show 
 
-![alt text](image-36.png)
+![alt text](images/image-36.png)
 
 # 1.4 Instalar laravel/ui y Bootstrap
 
@@ -63,28 +63,28 @@ sudo chmod -R 775 /var/www/html/laraveles/biblioteca/bootstrap/cache
 
 se ha incluido en migracion users : 
 
-![alt text](image.png)
+![alt text](images/image.png)
 
 En app/Models/User.php , se ha añadido 
 
 #[Fillable(['name', 'email', 'password', 'role'])]
 
-![alt text](image-1.png)
+![alt text](images/image-1.png)
 
 # 2.2 AdminUserSeeder y DatabaseSeeder 
 
 Para el AdminUserSeeder , se ha ejecutado este comando
 php artisan make:seeder AdminUserSeeder
 
-![alt text](image-2.png)
+![alt text](images/image-2.png)
 
 En database/seeders/AdminUserSeeder.php
 
-![alt text](image-3.png)
+![alt text](images/image-3.png)
 
 Y en database/seeders/DatabaseSeeder.php
 
-![alt text](image-4.png)
+![alt text](images/image-4.png)
 
 # 2.3 Rutas de autenticación y redirección
 
@@ -92,7 +92,7 @@ Y en routes/web.php :
 
 Se ha cambiado Auth::routes(); por : 
 
-![alt text](image-5.png)
+![alt text](images/image-5.png)
 
 Y se ha cambiado del /home a /admin en app/Http/Controllers/Auth/LoginController.php , por protected $redirectTo = '/admin';
 
@@ -105,27 +105,27 @@ Seguinedo el punto 3, se han creado los modelos, migraciones y controladores con
 php artisan make:model Autor -mcr
 php artisan make:model Libro -mcr
 
-![alt text](image-6.png)
+![alt text](images/image-6.png)
 
 # 3.2 Migraciones de autors y libros
 
 En la migracion , create_autors_table.php , se he hecho este codigo en Schema : 
 
-![alt text](image-7.png)
+![alt text](images/image-7.png)
 
 En create_libros_table.php : 
 
-![alt text](image-8.png)
+![alt text](images/image-8.png)
 
 # 3.3 Modelos Autor y Libro
 
 En app/Models/Autor.php , se ha añadido el atributo Fillable con un oublic function libros : 
 
-![alt text](image-9.png)
+![alt text](images/image-9.png)
 
 En app/Models/Libro.php : 
 
-![alt text](image-10.png)
+![alt text](images/image-10.png)
 
 # 3.4 Ejecución de migraciones y seeders
 
@@ -135,13 +135,13 @@ php artisan migrate --seed
 
 Me ha salido un error debido a una tabla no importante en DatabaseSeeder.php así que la quité : 
 
-![alt text](image-11.png)
+![alt text](images/image-11.png)
 
 Luego se ha ejecutado : 
 
 php artisan db:seed
 
-![alt text](image-12.png)
+![alt text](images/image-12.png)
 
 ## 4. Middleware
 
@@ -151,17 +151,17 @@ Ahora se crea y se registra AdminMiddleware con el comando :
 
 php artisan make:middleware AdminMiddleware
 
-![alt text](image-13.png)
+![alt text](images/image-13.png)
 
 Ahora en app/Http/Middleware/AdminMiddleware.php : 
 
-![alt text](image-14.png)
+![alt text](images/image-14.png)
 
 Luego en bootstrap/app.php , se ha añadido el use de App\Http\Middleware\AdminMiddleware; y se registra el alias dentro de withMiddleware : 
 
-![alt text](image-15.png)
+![alt text](images/image-15.png)
 
-![alt text](image-16.png)
+![alt text](images/image-16.png)
 
 ## 5. Controladores y Rutas
 
@@ -175,11 +175,11 @@ php artisan make:controller AdminController
 
 En app/Http/Controllers/MainController.php , se añade : 
 
-![alt text](image-17.png)
+![alt text](images/image-17.png)
 
 En app/Http/Controllers/AdminController.php , se añade : 
 
-![alt text](image-18.png)
+![alt text](images/image-18.png)
 
 En app/Http/Controllers/AutorController.php , se ha añadido las tablas de index() ,  create() , store() con el Rule 
 
@@ -189,7 +189,7 @@ Y en app/Http/Controllers/LibroController.php se ha hecho lo mismo
 
 Ahora se añaden las rutas en routes/web.php 
 
-![alt text](image-19.png)
+![alt text](images/image-19.png)
 
 ## 6. Vistas
 
@@ -197,7 +197,7 @@ Ahora se añaden las rutas en routes/web.php
 
 Ahora en Views , he creado una carpeta de Partials que dentro tiene un archivo de alerts.blade.php , que tiene dentro las alertas : 
 
-![alt text](image-20.png)
+![alt text](images/image-20.png)
 
 En resources/views/layouts/app.blade.php, se ha actualizado el archivo para que tenga el menú exacto del enunciado y el @include('partials.alerts').
 
@@ -207,23 +207,23 @@ En resources/views/layouts/app.blade.php, se ha actualizado el archivo para que 
 
 Luego en resources/views se ha creado el archivo index.blade.php que tiene dentro 
 
-![alt text](image-21.png)
+![alt text](images/image-21.png)
 
 Dentro del Views , se ha creado una nueva carpeta que es la de admin , y dentro, se ha creado un archivo index.blade.php , que ha tenido este contenido 
 
-![alt text](image-22.png)
+![alt text](images/image-22.png)
 
 # 6.3 Vistas de Autores y Libros
 
 Y otra vez en Views se ha creado otra carpeta de autor , que tiene el archivo index.blade.php : 
 
-![alt text](image-23.png)
+![alt text](images/image-23.png)
 
 Y dentro de la misma carpeta , otro archivo create.blade.php, que ha tenido su contenido
 
 En Views , otra vez , se ha creado la carpeta de libro , que tiene un archivo de index.blade.php : 
 
-![alt text](image-24.png)
+![alt text](images/image-24.png)
 
 Y tambien otro archivo , create.blade.php
 
@@ -238,31 +238,31 @@ cp -r lang/en lang/es
 
 Luego para comprobar : 
 
-![alt text](image-25.png)
+![alt text](images/image-25.png)
 
 Se ha podido iniciar la sesion
 
-![alt text](image-26.png)
+![alt text](images/image-26.png)
 
 Se ha creado 2 Libros de 3 autores que se han creado
 
-![alt text](image-27.png)
+![alt text](images/image-27.png)
 
-![alt text](image-28.png)
+![alt text](images/image-28.png)
 
-![alt text](image-29.png)
+![alt text](images/image-29.png)
 
 Si se intenta crear un autor duplicado : 
 
-![alt text](image-30.png)
+![alt text](images/image-30.png)
 
 Si se intenta poner una fecha de nacimiento no valida : 
 
-![alt text](image-31.png)
+![alt text](images/image-31.png)
 
 Cuando se intenta duplicar un ISBN 
 
-![alt text](image-32.png)
+![alt text](images/image-32.png)
 
 
 
